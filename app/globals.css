@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --rice: #f7f3ed;
+  --rice-deep: #efe9df;
+  --ink: #2c2824;
+  --ink-soft: #5c564e;
+  --ink-muted: #9a9286;
+  --sage: #7a8b6e;
+  --sage-light: #a8b89c;
+  --wood: #c4a882;
+  --border: #e5dfd4;
+  --wash: #d4c4b0;
+}
+
+@theme inline {
+  --color-rice: var(--rice);
+  --color-rice-deep: var(--rice-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-wood: var(--wood);
+  --color-border: var(--border);
+  --color-wash: var(--wash);
+  --font-brush: var(--font-ma-shan-zheng);
+  --font-song: var(--font-noto-serif-sc);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--rice-deep);
+  color: var(--ink);
+  font-family: var(--font-noto-serif-sc), "Songti SC", "SimSun", serif;
+}
+
+/* 米白纸纹 */
+.paper-texture {
+  background-color: var(--rice);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 10% 0%, rgba(212, 196, 176, 0.18), transparent 50%),
+    radial-gradient(ellipse 80% 60% at 90% 100%, rgba(122, 139, 110, 0.08), transparent 45%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.font-brush {
+  font-family: var(--font-ma-shan-zheng), "KaiTi", cursive;
+}
+
+.font-song {
+  font-family: var(--font-noto-serif-sc), "Songti SC", "SimSun", serif;
+}
+
+/* 简笔油画描边 */
+.sketch-stroke {
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sketch-fill {
+  fill: rgba(196, 168, 130, 0.12);
+  stroke: var(--ink-muted);
+  stroke-width: 0.8;
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 6s ease-in-out infinite;
+}
